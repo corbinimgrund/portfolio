@@ -4,10 +4,6 @@
 
 Public portfolio of **data science notebooks** and **quantum circuit** samples by [Corbin Imgrund](https://github.com/corbinimgrund).
 
-> **GitHub About (manual — API returns 403):** set repository description to  
-> `Public portfolio of data science notebooks and quantum circuit samples`  
-> and topics: `portfolio`, `jupyter`, `data-science`, `qasm`, `quantum`, `python`.
-
 ## Structure
 
 One public entry path, thin CI, no deploy:
@@ -40,19 +36,19 @@ cd portfolio
 # optional: jupyter lab   # then open DataScienceEcosystem.ipynb
 ```
 
-**Runnable code sample (needs Qiskit):**
+**Runnable code sample (needs Qiskit 1+ / 2.x):**
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install qiskit qiskit-aer matplotlib
+pip install "qiskit>=1" qiskit-aer
 python "Quantum Circuit"
 ```
 
-QASM files can be loaded in any OpenQASM 2.0–compatible simulator (IBM Quantum Composer, Qiskit, etc.).
+The sample uses `qiskit_aer.AerSimulator` (not the removed `qiskit.Aer` / `execute` APIs). QASM files can be loaded in any OpenQASM 2.0–compatible simulator (IBM Quantum Composer, Qiskit, etc.).
 
 ## Checks (CI + by hand)
 
-**GitHub Actions:** workflow `.github/workflows/ci.yml` runs `scripts/check.sh` on pushes and PRs to `main`. It validates notebook JSON, Python syntax, and OpenQASM headers. No package installs beyond Python, no network calls, no deploy, no paid services.
+**GitHub Actions:** workflow `.github/workflows/ci.yml` runs `scripts/check.sh` on every pull request and on pushes to `main`. It validates notebook JSON, Python syntax, and OpenQASM headers. No package installs beyond Python, no network calls, no deploy, no paid services.
 
 **By-hand (same script):**
 
