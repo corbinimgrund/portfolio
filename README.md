@@ -1,10 +1,22 @@
 # portfolio
 
+[![ci](https://github.com/corbinimgrund/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/corbinimgrund/portfolio/actions/workflows/ci.yml)
+
 Public portfolio of **data science notebooks** and **quantum circuit** samples by [Corbin Imgrund](https://github.com/corbinimgrund).
 
-> **GitHub About (manual):** set repository description to  
+> **GitHub About (manual — API returns 403):** set repository description to  
 > `Public portfolio of data science notebooks and quantum circuit samples`  
 > and topics: `portfolio`, `jupyter`, `data-science`, `qasm`, `quantum`, `python`.
+
+## Structure
+
+One public entry path, thin CI, no deploy:
+
+| Layer | What |
+|-------|------|
+| Primary view entry | `DataScienceEcosystem.ipynb` (open in GitHub / VS Code / Jupyter) |
+| Runnable sample | `Quantum Circuit` (needs Qiskit; see below) |
+| Checks | `scripts/check.sh` locally, or GitHub Actions workflow `ci` |
 
 ## Contents
 
@@ -38,9 +50,17 @@ python "Quantum Circuit"
 
 QASM files can be loaded in any OpenQASM 2.0–compatible simulator (IBM Quantum Composer, Qiskit, etc.).
 
-## CI
+## Checks (CI + by hand)
 
-**No GitHub Actions workflows by design (Wave A).** This repo is a static notebook / sample dump: no package build, no test suite, and no deploy pipeline. Adding CI (e.g. `nbconvert --execute` smoke or link check) is deferred to a later product pass if needed.
+**GitHub Actions:** workflow `.github/workflows/ci.yml` runs `scripts/check.sh` on pushes and PRs to `main`. It validates notebook JSON, Python syntax, and OpenQASM headers. No package installs beyond Python, no network calls, no deploy, no paid services.
+
+**By-hand (same script):**
+
+```bash
+bash scripts/check.sh
+```
+
+Expect `All checks passed.` before merge when Actions is unavailable or you want a local gate.
 
 ## Secrets
 
