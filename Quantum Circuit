@@ -1,5 +1,5 @@
-from qiskit import QuantumCircuit, Aer, execute
-from qiskit.visualization import plot_histogram
+from qiskit import QuantumCircuit
+from qiskit_aer import AerSimulator
 
 # Create a Quantum Circuit acting on a quantum register of two qubits
 circuit = QuantumCircuit(2)
@@ -13,15 +13,15 @@ circuit.cx(0, 1)
 # Add a Measure gate to see the state
 circuit.measure_all()
 
-# Draw the circuit
+# Draw the circuit (text output — works headless without matplotlib)
 print("Quantum circuit:")
-circuit.draw(output='mpl')
+print(circuit.draw())
 
-# Use Aer's qasm_simulator
-simulator = Aer.get_backend('qasm_simulator')
+# Use AerSimulator (qiskit-aer; qiskit.Aer / execute were removed in Qiskit 1+)
+simulator = AerSimulator()
 
 # Execute the circuit on the qasm simulator
-job = execute(circuit, simulator, shots=1000)
+job = simulator.run(circuit, shots=1000)
 
 # Grab results from the job
 result = job.result()
@@ -29,6 +29,3 @@ result = job.result()
 # Returns counts
 counts = result.get_counts(circuit)
 print("\nTotal count for 00 and 11 are:", counts)
-
-# Plot a histogram
-plot_histogram(counts)
